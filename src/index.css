@@ -1,13 +1,371 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* ==========================================================================
+   📄 ESTILOS DE IMPRESIÓN PROFESIONALES - REPORTE DE EXCELENCIA
+   ========================================================================== */
+@media print {
+  /* ============================================================
+     1. CONFIGURACIÓN GLOBAL Y RESET DE PÁGINA
+     ============================================================ */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  @page {
+    size: A4 portrait;
+    margin: 1.5cm 1.8cm 2cm 1.8cm;
+    @bottom-center {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 9px;
+      color: #94a3b8;
+      margin-top: 1cm;
+    }
+    @top-right {
+      content: "Reporte de Excelencia";
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 8px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+  }
+
+  body, html {
+    background: #ffffff !important;
+    background-image: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  #root {
+    background: #ffffff !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ============================================================
+     2. CABECERA PROFESIONAL DEL REPORTE
+     ============================================================ */
+  .report-header {
+    border-bottom: 3px solid #1e293b;
+    padding-bottom: 25px;
+    margin-bottom: 35px;
+    position: relative;
+  }
+
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: #3b82f6;
+  }
+
+  .report-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+
+  .report-header .subtitle {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  .report-header .date {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+    position: absolute;
+    right: 0;
+    top: 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* ============================================================
+     3. ELIMINACIÓN DE ELEMENTOS INTERACTIVOS
+     ============================================================ */
+  button,
+  form,
+  input:not([type="checkbox"]),
+  select,
+  textarea,
+  .navBar,
+  nav,
+  .tab-bar,
+  .action-buttons,
+  [class*="search"],
+  [class*="filter"],
+  [class*="pagination"],
+  [class*="modal"],
+  [class*="tooltip"],
+  [class*="dropdown"],
+  [class*="menu"],
+  [class*="sidebar"],
+  [class*="hamburger"],
+  [class*="notification"],
+  .no-print,
+  [data-no-print] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    pointer-events: none !important;
+  }
+
+  /* Eliminar imágenes y elementos visuales decorativos de la tabla */
+  table td img,
+  table td svg,
+  table td .image-container,
+  table td [class*="avatar"],
+  table td [class*="thumbnail"],
+  table td [class*="icon"],
+  th:has([class*="image"]),
+  td:has(> img:only-child),
+  td:has(> svg:only-child) {
+    display: none !important;
+  }
+
+  /* ============================================================
+     4. TARJETAS DE ESTADÍSTICAS ELEGANTES
+     ============================================================ */
+  .stats-container,
+  [class*="statsRow"],
+  [class*="statsContainer"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+    gap: 16px !important;
+    margin: 0 0 40px 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .stat-card,
+  [class*="statCard"] {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 20px 18px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
+  }
+
+  .stat-card::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 4px !important;
+    height: 100% !important;
+    background: #3b82f6 !important;
+    border-radius: 4px 0 0 4px !important;
+  }
+
+  .stat-card .stat-value {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 0 6px 0 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  .stat-card .stat-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    margin: 0 !important;
+  }
+
+  .stat-card .stat-icon {
+    position: absolute !important;
+    right: 15px !important;
+    bottom: 15px !important;
+    font-size: 24px !important;
+    opacity: 0.15 !important;
+    color: #1e293b !important;
+  }
+
+  /* ============================================================
+     5. TABLA DE DATOS CORPORATIVA
+     ============================================================ */
+  .table-container,
+  [class*="tableContainer"] {
+    overflow: visible !important;
+    page-break-inside: auto;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin: 0 0 30px 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03) !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tbody {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  th {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    padding: 14px 16px !important;
+    text-align: left !important;
+    border-bottom: 2px solid #334155 !important;
+    white-space: nowrap !important;
+  }
+
+  td {
+    padding: 14px 16px !important;
+    color: #1e293b !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    background: #ffffff !important;
+    vertical-align: middle !important;
+  }
+
+  /* Efecto zebra sutil para mejorar legibilidad */
+  tbody tr:nth-child(even) td {
+    background: #fafbfc !important;
+  }
+
+  tbody tr:hover td {
+    background: #f1f5f9 !important;
+  }
+
+  /* Última fila sin borde */
+  tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+
+  /* Alineación de columnas numéricas */
+  td[data-type="number"],
+  td[class*="number"],
+  td[class*="price"],
+  td[class*="amount"] {
+    text-align: right !important;
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace !important;
+    font-weight: 500 !important;
+  }
+
+  /* Badges de estado */
+  td .status-badge,
+  td [class*="status"] {
+    display: inline-block !important;
+    padding: 4px 12px !important;
+    border-radius: 20px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  .status-active,
+  [class*="statusActive"] {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border: 1px solid #86efac !important;
+  }
+
+  .status-inactive,
+  [class*="statusInactive"] {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    border: 1px solid #fcd34d !important;
+  }
+
+  /* ============================================================
+     6. PIE DE PÁGINA DEL REPORTE
+     ============================================================ */
+  .report-footer,
+  [class*="footer"] {
+    margin-top: 40px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid #e2e8f0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 10px !important;
+    color: #94a3b8 !important;
+  }
+
+  .report-footer .generated-by {
+    font-weight: 500 !important;
+  }
+
+  .report-footer .disclaimer {
+    font-style: italic !important;
+    color: #94a3b8 !important;
+    font-size: 9px !important;
+  }
+
+  /* ============================================================
+     7. ELEMENTOS ADICIONALES PARA MEJORAR LA PRESENTACIÓN
+     ============================================================ */
+  .report-watermark {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(-25deg) !important;
+    font-size: 120px !important;
+    color: rgba(0,0,0,0.02) !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Evitar cortes de página inapropiados */
+  h2, h3, h4 {
+    page-break-after: avoid !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid !important;
+  }
+
+  /* Forzar colores de enlaces */
+  a {
+    color: #1e293b !important;
+    text-decoration: none !important;
+  }
+
+  /* Mejorar legibilidad del texto */
+  p, span, div {
+    orphans: 3 !important;
+    widows: 3 !important;
+  }
 }
