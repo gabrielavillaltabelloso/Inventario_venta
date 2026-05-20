@@ -1,70 +1,71 @@
-# Getting Started with Create React App
+# 🚀 Fastech - Sistema POS e Inventario
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+¡Bienvenido al sistema de gestión de inventario y punto de venta (POS) de **Fastech**! Esta aplicación cuenta con un ecosistema completo que incluye autenticación de usuarios basada en roles, un catálogo de productos con auditoría de cambios y un sistema de transacciones con gestión de stock automatizada.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📺 Vista Previa del Sistema
 
-### `npm start`
+### 👤 Panel del Empleado (Módulo de Ventas / POS)
+Diseñado para una facturación ágil y rápida en el mostrador. Permite buscar productos, estructurar el carrito de compras y procesar transacciones en segundos.
+* <img width="1848" height="1009" alt="image" src="https://github.com/user-attachments/assets/7f2db707-e526-4b3d-a946-cc22c9a3ba22" />
+* <img width="1848" height="1009" alt="image" src="https://github.com/user-attachments/assets/4ad7d2f4-bde4-4d51-8bce-100922026d37" />
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 👑 Panel del Administrador (Control Total)
+Acceso exclusivo a métricas críticas, gestión global de usuarios, edición de catálogo con logs de auditoría y reajustes de seguridad.
+* <img width="1848" height="1009" alt="Captura desde 2026-05-20 08-38-25" src="https://github.com/user-attachments/assets/69629f39-f405-4757-9b70-52dbb2a5f9c0" />
+* <img width="1848" height="1009" alt="Captura desde 2026-05-20 08-38-34" src="https://github.com/user-attachments/assets/314cfdb7-963b-4429-a833-688ece1829a4" />
+* <img width="1848" height="1009" alt="Captura desde 2026-05-20 08-38-44" src="https://github.com/user-attachments/assets/40864b9b-96ae-45fd-8b8b-5e5fa91cf7f7" />
+* <img width="1848" height="1009" alt="Captura desde 2026-05-20 08-38-50" src="https://github.com/user-attachments/assets/e7a8eb8c-7d99-417b-b127-d62aa2adb9c8" />
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🔍 Recuento de Funcionalidades (¿Qué hace el sistema?)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Tu sistema **Fastech** implementa soluciones clave para el día a día de un negocio:
 
-### `npm run build`
+### 1. 🔐 Control de Acceso Seguro (RBAC)
+* **Autenticación con Criptografía:** Inicio de sesión protegido mediante cifrado de contraseñas con salt de factor 10 (`bcryptjs`).
+* **División por Roles:** * **Admin:** Posee control total sobre el personal, catálogo, finanzas e historial.
+  * **Empleado:** Vista restringida orientada únicamente a la atención al cliente y facturación.
+* **Persistencia Local:** Manejo del estado de la sesión mediante `localStorage` para optimizar la experiencia de usuario.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. 🛒 Punto de Venta Inteligente (Sincro POS)
+* **Carrito Dual Adaptable:** El frontend soporta lectura dinámica de variables (`cantidadEnCarrito` / `cantidad`), evitando caídas de interfaz.
+* **Transacciones Atómicas:** El backend procesa las ventas usando transacciones SQL (`db.beginTransaction`). Si algo falla al registrar un producto del carrito, el sistema hace un `rollback` automático para mantener las finanzas impecables.
+* **Soporte de Datos Flexibles:** Almacenamiento ágil de datos de clientes (Nombre, Documento) con campos opcionales como el teléfono.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. 📦 Control de Inventario en Tiempo Real
+* **Mitigación Automatizada de Stock:** Al consolidarse una venta, el backend descuenta en tiempo real la cantidad exacta comprada de la tabla de productos.
+* **Gestión Multimedia:** Soporte para links de imágenes asignados a cada artículo del inventario.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 4. 📝 Historial de Auditoría Interna
+* **Caja Negra de Cambios:** Cada vez que un Administrador registra, edita o elimina un producto, el sistema genera un log automatizado en la tabla `historial_cambios`.
+* **Detalle Quirúrgico:** Al modificar un producto, el sistema no solo dice que se editó, sino que almacena el rastro exacto (Ej: *Nombre: "Mouse Anterior" ➔ "Mouse Nuevo", Precio: $25 ➔ $30*).
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🛠️ Arquitectura del Sistema
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+El proyecto está dividido en tres capas principales:
+1. **Frontend:** Aplicación SPA construida con **React**.
+2. **Backend:** API RESTful robusta usando **Node.js** y **Express**.
+3. **Base de Datos:** Motor relacional **MariaDB / MySQL**.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📦 Requisitos Previos
 
-## Learn More
+Antes de iniciar, asegúrate de tener instalado en tu entorno local:
+* Node.js (Versión v16 o superior recomendada)
+* NPM (Administrador de paquetes de Node)
+* Servidor MariaDB / MySQL corriendo localmente
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🚀 Guía de Instalación y Arranque
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 1. Configuración de la Base de Datos (MariaDB)
+1. Entra a tu consola de MariaDB como administrador:
+   ```bash
+   mysql -u root -p
