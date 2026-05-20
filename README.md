@@ -22,7 +22,7 @@ Acceso exclusivo a métricas críticas, gestión global de usuarios, edición de
 
 ## 🔍 Recuento de Funcionalidades (¿Qué hace el sistema?)
 
-Tu sistema **Fastech** implementa soluciones clave para el día a día de un negocio:
+El sistema **Fastech** implementa soluciones clave para el día a día de un negocio:
 
 ### 1. 🔐 Control de Acceso Seguro (RBAC)
 * **Autenticación con Criptografía:** Inicio de sesión protegido mediante cifrado de contraseñas con salt de factor 10 (`bcryptjs`).
@@ -56,7 +56,6 @@ El proyecto está dividido en tres capas principales:
 
 ## 📦 Requisitos Previos
 
-Antes de iniciar, asegúrate de tener instalado en tu entorno local:
 * Node.js (Versión v16 o superior recomendada)
 * NPM (Administrador de paquetes de Node)
 * Servidor MariaDB / MySQL corriendo localmente
@@ -66,6 +65,6 @@ Antes de iniciar, asegúrate de tener instalado en tu entorno local:
 ## 🚀 Guía de Instalación y Arranque
 
 ### 1. Configuración de la Base de Datos (MariaDB)
-1. Entra a tu consola de MariaDB como administrador:
+1. Entrar a la consola de MariaDB como administrador:
    ```bash
    mysql -u root -p
